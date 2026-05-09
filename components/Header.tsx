@@ -1,22 +1,20 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
-import { Scale } from 'lucide-react-native';
+import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { Menu, Bell } from 'lucide-react-native';
+import { COLORS } from '../constants/theme';
 
-interface HeaderProps {
-  marketOpen: boolean;
-}
-
-export const Header: React.FC<HeaderProps> = ({ marketOpen }) => {
+export const Header: React.FC = () => {
   return (
     <View style={styles.container}>
-      <View style={styles.left}>
-        <Scale color="#fff" size={28} />
-        <Text style={styles.title}>Metals Tracker</Text>
-      </View>
-      <View style={styles.status}>
-        <View style={[styles.dot, { backgroundColor: marketOpen ? '#4ade80' : '#f87171' }]} />
-        <Text style={styles.statusText}>{marketOpen ? 'Market Open' : 'Market Closed'}</Text>
-      </View>
+      <TouchableOpacity style={styles.iconButton}>
+        <Menu size={24} color={COLORS.text} />
+      </TouchableOpacity>
+      
+      <Text style={styles.title}>Simplify Money</Text>
+      
+      <TouchableOpacity style={styles.iconButton}>
+        <Bell size={24} color={COLORS.text} />
+      </TouchableOpacity>
     </View>
   );
 };
@@ -26,39 +24,16 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingVertical: 16,
-    paddingHorizontal: 20,
-    marginBottom: 16,
-  },
-  left: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    backgroundColor: COLORS.background,
   },
   title: {
-    color: '#fff',
-    fontSize: 24,
-    fontWeight: 'bold',
+    color: COLORS.text,
+    fontSize: 18,
+    fontWeight: '700',
   },
-  status: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    backgroundColor: 'rgba(255,255,255,0.05)',
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 20,
-    borderColor: 'rgba(255,255,255,0.1)',
-    borderWidth: 0.5,
+  iconButton: {
+    padding: 4,
   },
-  dot: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-  },
-  statusText: {
-    color: '#cbd5e1',
-    fontSize: 12,
-    fontWeight: '600',
-  }
 });

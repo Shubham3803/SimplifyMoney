@@ -12,9 +12,10 @@ export default function RootLayout() {
     <GestureHandlerRootView style={{ flex: 1 }}>
       <QueryClientProvider client={queryClient}>
         <Stack screenOptions={{ headerShown: false }}>
-          <Stack.Screen name="index" />
+          <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="gold" />
         </Stack>
-        <StatusBar style="light" />
+        <StatusBar style="dark" />
       </QueryClientProvider>
     </GestureHandlerRootView>
   );

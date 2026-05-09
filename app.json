@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "xenelsoft",
-    "slug": "xenelsoft",
+    "name": "simplifyMoney",
+    "slug": "simplifyMoney",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "xenelsoft",
+    "scheme": "simplifyMoney",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
